@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Neumorphism Register</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.3/css/all.min.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap');
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        body {
+            display: flex;
+            height: 100vh;
+            justify-content: center;
+            align-items: center;
+            background: #dde1e7; /* ពណ៌ផ្ទៃខាងក្រោយបែប Neumorphism */
+        }
+
+        .content {
+            width: 380px;
+            padding: 40px 30px;
+            background: #dde1e7;
+            border-radius: 20px;
+            /* ស្រមោលចេញក្រៅ (Outer Shadow) ដើម្បីឱ្យ Card អណ្តែត */
+            box-shadow: -5px -5px 15px rgba(255,255,255,0.8),
+                         5px 5px 15px rgba(70,70,70,0.12);
+            text-align: center;
+        }
+
+        .content .text {
+            font-size: 25px;
+            font-weight: 600;
+            margin-bottom: 30px;
+            color: #595959;
+        }
+
+        .field {
+            height: 50px;
+            width: 100%;
+            display: flex;
+            position: relative;
+            margin-bottom: 20px;
+        }
+
+        .field input {
+            height: 100%;
+            width: 100%;
+            padding-left: 45px;
+            font-size: 16px;
+            outline: none;
+            border: none;
+            color: #595959;
+            background: #dde1e7;
+            border-radius: 25px;
+            /* ស្រមោលចូលក្នុង (Inset Shadow) សម្រាប់ប្រអប់ Input */
+            box-shadow: inset 2px 2px 5px #babecc,
+                        inset -5px -5px 10px #ffffff;
+        }
+
+        /* ដាក់ Icon នៅខាងក្នុង Input */
+        .field span {
+            position: absolute;
+            color: #595959;
+            width: 50px;
+            line-height: 50px;
+            left: 5px; /* កែតម្រូវទីតាំង Icon */
+        }
+
+        button {
+            margin: 15px 0;
+            width: 100%;
+            height: 50px;
+            font-size: 18px;
+            font-weight: 600;
+            background: #dde1e7;
+            color: #595959;
+            border: none;
+            outline: none;
+            cursor: pointer;
+            border-radius: 25px;
+            /* ស្រមោលប៊ូតុងធម្មតា */
+            box-shadow: 2px 2px 5px #babecc,
+                       -5px -5px 10px #ffffff;
+            transition: all 0.3s ease;
+        }
+
+        button:hover {
+            color: #3498db;
+        }
+
+        /* Effect ពេលចុចប៊ូតុង (ស្រមោលលិចចូល) */
+        button:active {
+            box-shadow: inset 1px 1px 2px #babecc,
+                        inset -1px -1px 2px #ffffff;
+        }
+
+        /* រចនាផ្នែក Logo ខាងលើ */
+        .logo-container {
+            width: 80px;
+            height: 80px;
+            margin: 0 auto 20px;
+            border-radius: 50%;
+            background: #dde1e7;
+            box-shadow: -5px -5px 15px rgba(255,255,255,0.8),
+                         5px 5px 15px rgba(70,70,70,0.12);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 30px;
+            color: #3498db;
+        }
+
+    </style>
+</head>
+<body>
+
+    <div class="content">
+        <div class="logo-container">
+            <i class="fas fa-code"></i>
+        </div>
+        
+        <div class="text">Register</div>
+        
+        <form action="/send_otp" method="POST">
+            <div class="field">
+                <span class="fas fa-user"></span>
+                <input type="text" name="username" placeholder="Name" required>
+            </div>
+
+            <div class="field">
+                <span class="fas fa-envelope"></span>
+                <input type="email" name="email" placeholder="Email" required>
+            </div>
+
+            <div class="field">
+                <span class="fas fa-lock"></span>
+                <input type="password" name="password" placeholder="Password" required>
+            </div>
+
+            <button type="submit">Send OTP</button>
+        </form>
+    </div>
+
+</body>
+</html>

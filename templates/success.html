@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Success</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.3/css/all.min.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap');
+
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Poppins', sans-serif; }
+
+        body {
+            display: flex; height: 100vh;
+            justify-content: center; align-items: center;
+            background: #dde1e7;
+        }
+
+        .content {
+            width: 380px; padding: 40px 30px;
+            background: #dde1e7; border-radius: 20px;
+            box-shadow: -5px -5px 15px rgba(255,255,255,0.8), 5px 5px 15px rgba(70,70,70,0.12);
+            text-align: center;
+        }
+
+        .success-icon {
+            font-size: 60px; color: #28a745; margin-bottom: 20px;
+            text-shadow: 2px 2px 4px #babecc, -2px -2px 4px #ffffff;
+        }
+
+        .text { font-size: 22px; font-weight: 600; margin-bottom: 20px; color: #28a745; }
+        .message { font-size: 16px; color: #595959; margin-bottom: 30px; line-height: 1.6; }
+
+        button {
+            width: 100%; height: 50px; font-size: 18px; font-weight: 600;
+            background: #dde1e7; color: #595959; border: none; outline: none;
+            cursor: pointer; border-radius: 25px;
+            box-shadow: 2px 2px 5px #babecc, -5px -5px 10px #ffffff;
+            transition: all 0.3s ease;
+        }
+        button:hover { color: #3498db; }
+        button:active { box-shadow: inset 1px 1px 2px #babecc, inset -1px -1px 2px #ffffff; }
+        a { text-decoration: none; }
+    </style>
+</head>
+<body>
+    <div class="content">
+        <div class="success-icon"><i class="fas fa-check-circle"></i></div>
+        <div class="text">ការចុះឈ្មោះជោគជ័យ!</div>
+        <div class="message">
+            សួស្តី <b>{{ username }}</b>,<br>
+            Email របស់អ្នក (<b>{{ email }}</b>) ត្រូវបានផ្ទៀងផ្ទាត់ត្រឹមត្រូវ។
+        </div>
+        <a href="/"><button>ត្រឡប់ទៅដើម</button></a>
+    </div>
+</body>
+</html>

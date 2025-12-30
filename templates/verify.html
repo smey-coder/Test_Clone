@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Verify OTP</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.3/css/all.min.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap');
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        body {
+            display: flex;
+            height: 100vh;
+            justify-content: center;
+            align-items: center;
+            background: #dde1e7;
+        }
+
+        .content {
+            width: 380px;
+            padding: 40px 30px;
+            background: #dde1e7;
+            border-radius: 20px;
+            box-shadow: -5px -5px 15px rgba(255,255,255,0.8),
+                         5px 5px 15px rgba(70,70,70,0.12);
+            text-align: center;
+        }
+
+        .logo-container {
+            width: 80px;
+            height: 80px;
+            margin: 0 auto 20px;
+            border-radius: 50%;
+            background: #dde1e7;
+            box-shadow: -5px -5px 15px rgba(255,255,255,0.8),
+                         5px 5px 15px rgba(70,70,70,0.12);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 30px;
+            color: #3498db;
+        }
+
+        .text {
+            font-size: 25px;
+            font-weight: 600;
+            margin-bottom: 10px;
+            color: #595959;
+        }
+
+        .sub-text {
+            font-size: 14px;
+            color: #777;
+            margin-bottom: 25px;
+        }
+
+        /* សម្រាប់បង្ហាញសារ Error ពណ៌ក្រហម */
+        .error-msg {
+            color: red;
+            font-size: 14px;
+            margin-bottom: 15px;
+            font-weight: 500;
+        }
+
+        .field {
+            height: 50px;
+            width: 100%;
+            display: flex;
+            position: relative;
+            margin-bottom: 20px;
+        }
+
+        .field input {
+            height: 100%;
+            width: 100%;
+            padding-left: 45px;
+            font-size: 16px;
+            outline: none;
+            border: none;
+            color: #595959;
+            background: #dde1e7;
+            border-radius: 25px;
+            box-shadow: inset 2px 2px 5px #babecc,
+                        inset -5px -5px 10px #ffffff;
+            text-align: center; /* ឱ្យលេខនៅកណ្តាល */
+            letter-spacing: 5px; /* ឃ្លាតលេខឱ្យស្អាត */
+        }
+
+        .field span {
+            position: absolute;
+            color: #595959;
+            width: 50px;
+            line-height: 50px;
+            left: 5px;
+        }
+
+        button {
+            margin: 15px 0;
+            width: 100%;
+            height: 50px;
+            font-size: 18px;
+            font-weight: 600;
+            background: #dde1e7;
+            color: #595959;
+            border: none;
+            outline: none;
+            cursor: pointer;
+            border-radius: 25px;
+            box-shadow: 2px 2px 5px #babecc,
+                       -5px -5px 10px #ffffff;
+            transition: all 0.3s ease;
+        }
+
+        button:hover {
+            color: #3498db; /* ពណ៌ខៀវពេលដាក់ Mouse ពីលើ */
+        }
+
+        button:active {
+            box-shadow: inset 1px 1px 2px #babecc,
+                        inset -1px -1px 2px #ffffff;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="content">
+        <div class="logo-container">
+            <i class="fas fa-key"></i>
+        </div>
+        
+        <div class="text">Verify OTP</div>
+        <div class="sub-text">Please enter the code sent to your email</div>
+
+        {% if message %}
+            <div class="error-msg">{{ message }}</div>
+        {% endif %}
+        
+        <form action="/verify_otp" method="POST">
+            <div class="field">
+                <span class="fas fa-lock"></span>
+                <input type="text" name="otp_code" placeholder="XXXXXX" maxlength="6" required>
+            </div>
+
+            <button type="submit">Verify</button>
+        </form>
+    </div>
+
+</body>
+</html>
